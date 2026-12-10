@@ -13,6 +13,11 @@ def byte_decoder(byte) :
     return isaretbiti, üs, mantis
 
 def byte_coder(isaretbiti, üs, mantis) :
+    #Fonksiyonun aldığı değerler sırası isaret biti, üs, mantis.
+    #İşaret (1 bitlik) sadece 0 ya da 1 alabilir.
+    #Üs yani gerçek üs, -4 ile 3 arası değerleri alabilir. -4 ve 3 dahil. Fonksiyonun kendisi gerçek üssü Excess-4'e çeviriyor.
+    #Mantis (4 bitlik) 0000 (0) ile 1111 (15) arasındaki değerleri alabilir. Sınırlar dahil.
+    #Fonksiyon 8 bitlik bayt döndürüyor. Döndürülen bu bayt 0 ile 255 arası tam sayı. 0 ve 255 dahil.
     Excess4üs = üs + 4
     itilmis_isaret_biti = isaretbiti << 7
     yeniExcess4üs = Excess4üs << 4
