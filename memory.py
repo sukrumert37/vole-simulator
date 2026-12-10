@@ -25,5 +25,16 @@ def write_memory(address, value):
     if value<0x00 or value>0xFF:
         raise ValueError(f"Geçersiz değer:{value}.")
     memory[address]=value
-    
-    
+
+
+#Değeri değişen hücrelerin adresini bulan fonksiyon.
+#Adresdeki değerin değiştiğini anlamak için yedek listedeki değer ile eşit mi diye bakmalıyız.
+#Eğer eşit değil ise o adresdeki değer değişmiş demektir.
+def get_changed_cells():
+    changed=[]
+    for address in range(0x00,0xFF+1):
+        if memory[address] != initial_memory[address]:
+            changed.append((address, memory[address]))
+    return changed
+
+
