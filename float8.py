@@ -11,3 +11,9 @@ def byte_decoder(byte) :
     mantis = byte & 0b1111
     isaretbiti = byte >> 7
     return isaretbiti, üs, mantis
+
+def byte_coder(isaretbiti, üs, mantis) :
+    Excess4üs = üs + 4
+    itilmis_isaret_biti = isaretbiti << 7
+    yeniExcess4üs = Excess4üs << 4
+    return itilmis_isaret_biti | yeniExcess4üs | mantis
