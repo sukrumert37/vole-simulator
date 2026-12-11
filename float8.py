@@ -12,13 +12,32 @@ def byte_decoder(byte) :
     isaretbiti = byte >> 7
     return isaretbiti, üs, mantis
 
-def byte_coder(isaretbiti, üs, mantis) :
-    #Fonksiyonun aldığı değerler sırası isaret biti, üs, mantis.
+def byte_coder(isaretbiti, üs, virgül_belirteci, mantis) :
+    #Fonksiyonun aldığı değerler sırası isaret biti, üs, virgül belirteci ve mantis.
     #İşaret (1 bitlik) sadece 0 ya da 1 alabilir.
-    #Üs yani gerçek üs, -4 ile 3 arası değerleri alabilir. -4 ve 3 dahil. Fonksiyonun kendisi gerçek üssü Excess-4'e çeviriyor.
-    #Mantis (4 bitlik) 0000 (0) ile 1111 (15) arasındaki değerleri alabilir. Sınırlar dahil.
+    #Girilen üs bilgisi herhangi bir tam sayı olabilir. Sınırların kontrolü fonksiyonda yapılıyor. Fonksiyonun kendisi gerçek üssü Excess-4'e çeviriyor.
+    #Mantisin bit sayısı herhangi bir tam sayı değeri olabilir. Fonksiyon kesme işlemi ile mantis'i 4 bite çeviriyor.
     #Fonksiyon 8 bitlik bayt döndürüyor. Döndürülen bu bayt 0 ile 255 arası tam sayı. 0 ve 255 dahil.
-    Excess4üs = üs + 4
+    #Virgül en soldaki 1'in hemen solundayken virgül_belirteci = 0. Virgül sola kaydıkça 1 artar, sağa kaydıkça 1 azalır.
+    #Mantis 0 ise return 0.
+    #Üsde alt taşma olursa fonksiyon 0 döndürüyor, üst taşma olursa None döndürüyor.
+    if mantis == 0 :
+        return 0
+    yeni_üs = üs - virgül_belirteci
+    if yeni_üs > 3 :
+        return None
+    elif yeni_üs < -4 :
+        return 0
+
+    bit_uzunlugu = mantis.bit_length()
+    if bit_uzunlugu > 4 :
+        yeni_mantis = mantis >> bit_uzunlugu-4
+    elif bit_uzunlugu < 4 :
+        yeni_mantis = mantis << 4-bit_uzunlugu
+    else :
+        yeni_mantis = mantis    
+             
+    Excess4üs = yeni_üs + 4
     itilmis_isaret_biti = isaretbiti << 7
     yeniExcess4üs = Excess4üs << 4
-    return itilmis_isaret_biti | yeniExcess4üs | mantis
+    return itilmis_isaret_biti | yeniExcess4üs | yeni_mantis
