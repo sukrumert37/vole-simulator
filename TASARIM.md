@@ -23,13 +23,18 @@
 
 ## Komut satırı
 - `python vole.py <program_dosyası> [--trace] [--start XY]`
+- vole.py çıktıyı sadece ekrana (print / stdout) yazdırıyor, ayrı dosya oluşturmuyor.
 
 ## Videoda olmayan durumlar (varsayımlar)
 - X=3: Python'un varsayılan biçimi kullanılıyor (2.0). Gerekirse tek satırla değişir.
 - FLOAT OVERFLOW: HALT satırıyla aynı kalıp. FLOAT OVERFLOW at PC=XY after N steps.
 - Önce sınıftaki arkadaşlara sorulacak. İstenilen cevap gelmezse öğretmene sorulacak.
 
+## Testler
+- Her üye kendi konusundan 2 test programı yazıyor (toplam en az 6). Beklenen çıktılar elle hesaplanıyor.
+- A: bellek, veri ve çıktı. B: döngüler, atlamalar, ikiye tümleyen. C: kayan nokta.
+- C rolü ayrıca otomatik test çalıştırıcıyı ve ekibin test raporunu hazırlıyor.
+- Test çalıştırıcı, vole.py'nin ekran çıktısını yakalayıp beklenen çıktıyla karşılaştırıyor.
+
 ## Açık sorular
-- vole.py çıktıyı sadece ekrana mı yazıyor? Test çalıştırıcı için bilinmesi gerekiyor. Cevaplaması gereken = Beyza.
 - Opcode 6, TRACE'te nasıl görünecek? Cevaplaması gereken = Sude.
-- Testleri herkes mi yazıyor, yoksa C rolü mü? Herkesin cevaplaması gerekiyor.
