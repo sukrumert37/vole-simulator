@@ -41,3 +41,15 @@ def byte_coder(isaretbiti, üs, virgül_belirteci, mantis) :
     itilmis_isaret_biti = isaretbiti << 7
     yeniExcess4üs = Excess4üs << 4
     return itilmis_isaret_biti | yeniExcess4üs | yeni_mantis
+
+def byte_to_float(byte):
+    #Fonksiyon 0 ile 255 byte arası değerler alıyor. 0 ve 255 dahil. Fonksiyon baytı float'a çevirip döndürüyor.
+    #Float sadece F komutunda x=3 yazdırılması için kullanılıyor. add_float8 fonksiyonunda float kullanılmıyor.
+    #İşaret biti 1 olan sıfırda -0.0 döndürüyor.
+    isaretbiti, üs, mantis = byte_decoder(byte)
+    mantis_deger = mantis / 16
+    yeni_deger = mantis_deger * 2**üs
+    if isaretbiti == 1 :
+        yeni_deger = -1 * yeni_deger
+
+    return yeni_deger    
