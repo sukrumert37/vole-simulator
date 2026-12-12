@@ -1,0 +1,35 @@
+# Tasarım Kararları
+
+
+## Opcode 6: add_float8 (C ↔ B)
+- Fonksiyon float8.py dosyasında, adı add_float8.
+- Register'lardan gelen, 0–255 arası iki bayt alıyor.
+- Kayan nokta biçiminde 0-255 arası bayt döndürüyor.
+- Taşmada None döndürüyor.
+- Alt taşmada 0 döndürüyor. Program durmuyor.
+- Fonksiyon ekrana yazdırmıyor ve register'lara dokunmuyor.
+
+
+## Taşma ve durma (B ↔ ana çalıştırıcı)
+- CPU, add_float8'den gelen sonucu "is None" ile kontrol ediyor.
+- CPU None'ı görünce halt_reason'a "FLOAT OVERFLOW" yazıyor ve çalışmayı durduruyor.
+- Mesajı ve son durumu vole.py dosyası yazdırıyor.
+
+## X=3 çıktısı: byte_to_float (C ↔ A)
+- byte_to_float fonksiyonu float8.py dosyasının içinde bulunuyor.
+- byte_to_float fonksiyonu 0-255 arası bir tane byte alıyor ve işlemler sonucu float döndürüyor.
+- vole.py, str() ile byte_to_float fonksiyonunun döndürdüğü değeri yazdırıyor.
+- Float burada sadece X=3 yazdırması için kullanılıyor.
+
+## Komut satırı
+- `python vole.py <program_dosyası> [--trace] [--start XY]`
+
+## Videoda olmayan durumlar (varsayımlar)
+- X=3: Python'un varsayılan biçimi kullanılıyor (2.0). Gerekirse tek satırla değişir.
+- FLOAT OVERFLOW: HALT satırıyla aynı kalıp. FLOAT OVERFLOW at PC=XY after N steps.
+- Önce sınıftaki arkadaşlara sorulacak. İstenilen cevap gelmezse öğretmene sorulacak.
+
+## Açık sorular
+- vole.py çıktıyı sadece ekrana mı yazıyor? Test çalıştırıcı için bilinmesi gerekiyor. Cevaplaması gereken = Beyza.
+- Opcode 6, TRACE'te nasıl görünecek? Cevaplaması gereken = Sude.
+- Testleri herkes mi yazıyor, yoksa C rolü mü? Herkesin cevaplaması gerekiyor.
