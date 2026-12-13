@@ -34,8 +34,8 @@ class VoleCPU:
         if self.halted:
             return
 
-        # 1000 adımlık güvenlik sınırını kontrol eder
-        if self.step_count >= 1000:
+        # Adım sınırını kontrol eder
+        if self.step_count >= self.step_limit:
             self.halted = True
             self.halt_reason = "STEP LIMIT REACHED"
             return
