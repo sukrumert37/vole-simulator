@@ -53,3 +53,34 @@ def byte_to_float(byte):
         yeni_deger = -1 * yeni_deger
 
     return yeni_deger    
+
+def add_float8(byte_s, byte_t) :
+    yeni_s_isaretbiti, yeni_s_üs, yeni_s_mantis = byte_decoder(byte_s) 
+    yeni_t_isaretbiti, yeni_t_üs, yeni_t_mantis = byte_decoder(byte_t)
+    hizalanmis_s_mantis = yeni_s_mantis
+    hizalanmis_t_mantis = yeni_t_mantis
+    ortak_üs = yeni_s_üs
+    if yeni_s_üs < yeni_t_üs :
+        hizalanmis_s_mantis = yeni_s_mantis >> (yeni_t_üs - yeni_s_üs)
+        ortak_üs = yeni_t_üs
+    elif yeni_s_üs > yeni_t_üs :
+        hizalanmis_t_mantis = yeni_t_mantis >> (yeni_s_üs - yeni_t_üs)
+        ortak_üs = yeni_s_üs
+    ortak_isareti = yeni_s_isaretbiti
+    if yeni_s_isaretbiti == yeni_t_isaretbiti :
+        mantis_toplam = hizalanmis_t_mantis + hizalanmis_s_mantis
+        toplam_isareti = ortak_isareti
+    else:
+        if hizalanmis_s_mantis > hizalanmis_t_mantis :
+            mantis_toplam = (hizalanmis_s_mantis - hizalanmis_t_mantis)
+            toplam_isareti = yeni_s_isaretbiti
+        elif hizalanmis_s_mantis < hizalanmis_t_mantis :
+            mantis_toplam = (hizalanmis_t_mantis - hizalanmis_s_mantis)
+            toplam_isareti = yeni_t_isaretbiti      
+        else :
+            mantis_toplam = 0
+            toplam_isareti = 0
+    virgül_belirteci = 4 - mantis_toplam.bit_length()
+    fonksiyon_sonucu = byte_coder(toplam_isareti, ortak_üs, virgül_belirteci, mantis_toplam)
+    return fonksiyon_sonucu
+            
