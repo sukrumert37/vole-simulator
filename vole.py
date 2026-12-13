@@ -2,6 +2,7 @@
 import sys
 import memory
 import float8
+import cpu
 
 #Bu fonksiyon kullanıcının terminale yazdığı komutları tek tek okuyup dosya adını, trace açık mı bilgisini ve başlangıç adresini çkartır.
 #Args listesinin içi: ["program.txt", "--start", "20", "--trace"] şeklinde olur ama sırası böyle olmak zorunda değil. yani hepsinin bir indeksi var.
@@ -58,7 +59,7 @@ def execute_memory_io(opcode, r, x, y, registers, output_lines):
     xy = (x*16) + y  #ondalık sistemde olsaydı x*10+y yapardık mantık aynı.
 
 #R yazmacına XY bellek hücresindeki değeri yükle (LOAD) 
-    if opcode == 0x01:
+    if opcode == 0x1:
         registers[r] = memory.read_memory(xy)
 
 #R yazmacına XY sayısını yükle (LOAD) 
@@ -104,4 +105,75 @@ def execute_memory_io(opcode, r, x, y, registers, output_lines):
             output_lines.append(str(float8.byte_to_float(value)))
 
 
-            
+def main():
+    #Terminalde girilen dosya adını ve seçenekleri alınır.
+    parsed = parse_args(sys.argv[1:])
+    if parsed is None:
+        return
+    program_file, trace, start_pc = parsed
+
+    #Dosyayı belleğe yükler ve hata varsa programı çalıştırmaz.
+    loaded = memory.load_program(program_file)
+    if not loaded:
+        return
+
+    #CPU'yu başlatır ve adım adım çalıştırır.
+    machine = cpu.VoleCPU()
+    machine.program_counter = start_pc
+    output_lines = []
+
+    while not machine.halted:
+        machine.step(memory)
+
+   #OUTPUT ekrana yazma.
+    print("OUTPUT:")
+    if len(output_lines) == 0:
+        print("  (none)")
+    else:
+        for line in output_lines:
+            print(f"  {line}")
+
+    #--trace seçildiyse TRACE bölümünü yazma.
+    if  trace:
+        print("TRACE:")
+        trace_lines = getattr(machine, "trace_lines", [])
+        for line in trace_lines:
+            print(f"  {line}")
+
+    #FINAL STATE bölümünü ekrana yazma.
+    print("FINAL STATE:")
+    pc_hex = format(machine.program_counter, "02X")     
+    print(f"  {machine.halt_reason} at PC={pc_hex} after {machine.step_count} steps")
+
+    #İlk 8 yazmacın çıktısı (R0-R7)
+    row1 = []
+    for i in range(8):
+        reg_name = format(i, "X")
+        reg_value = format(machine.registers[i], "02X")
+        row1.append(f"R{reg_name}={reg_value}")
+    print("  " + " ".join(row1))
+
+    #Son 8 yazmacın çıktısı (R8-RF)
+    row2 = []
+    for i in range(8, 16):
+        reg_name = format(i, "X")
+        reg_value = format(machine.registers[i], "02X")
+        row2.append(f"R{reg_name}={reg_value}")
+    print("  " + " ".join(row2))
+
+    #Değişen bellek hücrelerinin çıktısı
+    changed = memory.get_changed_cells()
+    if len(changed) == 0:
+        print("  Changed memory: none")
+    else:
+        changed_list = []
+        for addr, val in changed:
+            addr_hex = format(addr, "02X")
+            value_hex = format(val, "02X")
+            changed_list.append(f"[{addr_hex}]={value_hex}")
+        print("  Changed memory: " + " ".join(changed_list))
+
+if __name__ == "__main__":
+    main()        
+
+
