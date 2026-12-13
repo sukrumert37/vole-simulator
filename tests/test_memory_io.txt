@@ -1,0 +1,7 @@
+; Test 1: Direct load, memory write/read, and output (2, 3, 1, F)
+00: 2041   ; R0 <- 41 
+02: 3080   ; [80] <- R0 
+04: 1180   ; R1 <- [80] 
+06: F100   ; print R1 as hex 
+08: F101   ; print R1 as signed decimal 
+0A: C000   ; halt
