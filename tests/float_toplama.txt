@@ -1,0 +1,7 @@
+; Iki kayan nokta sayisinin toplanmasini deniyor.
+00: 21E8   ; R1 <- E8
+02: 226A   ; R2 <- 6A
+04: 6312   ; R3 <- R1 + R2 (float)
+06: F303   ; R3'u float olarak yazdir
+08: F300   ; R3'u hex olarak yazdir
+0A: C000   ; dur
