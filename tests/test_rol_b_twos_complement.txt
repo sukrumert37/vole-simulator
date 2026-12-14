@@ -1,0 +1,5 @@
+; Role B Test 1: Two's complement signed addition (-2 + 5 = +3)
+00: 20FE ; R0 <- FE (signed -2)
+02: 2105 ; R1 <- 05 (signed +5)
+04: 5201 ; R2 <- R0 + R1 (FE + 05 = 03, signed +3)
+06: C000 ; halt
