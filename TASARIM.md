@@ -36,5 +36,8 @@
 - C rolü ayrıca otomatik test çalıştırıcıyı ve ekibin test raporunu hazırlıyor.
 - Test çalıştırıcı, vole.py'nin ekran çıktısını yakalayıp beklenen çıktıyla karşılaştırıyor.
 
+## Bilinen sınırlamalar
+- add_float8'te farklı işaretli sayılar hizalanırken düşük bitler kaybolabilir; bazı çıkarma sonuçları tam doğru olmayabilir.
+
 ## Açık sorular
 - Opcode 6, TRACE'te nasıl görünecek? Cevaplaması gereken = Sude.
