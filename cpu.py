@@ -115,7 +115,7 @@ class VoleCPU:
         if self.step_count >= self.step_limit:
             # Maksimum adım sınırına ulaşıldığında işlemciyi durdurur
             self.halted = True
-            self.halt_reason = "STEP LIMIT"
+            self.halt_reason = "STEP LIMIT REACHED"
 
 def disassemble(self, instruction):
         # 16 bitlik komutu opcode ve operandlarına ayırıp okunabilir metne çevirir
