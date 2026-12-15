@@ -70,7 +70,7 @@ class VoleCPU:
             self.registers[reg_1] = signed_to_byte(val_s + val_t)
         elif opcode == 0x6:
             #6RST: reg_2 ve reg_3 yazmaçlarında float8 değerleri toplayıp reg_1'e yazar
-            res = add_float8 (self.registers[reg_2], self,registers[reg_3])
+            res = add_float8 (self.registers[reg_2], self.registers[reg_3])
             if res is None:
                 self.halted =True 
                 self.halt_reason =  "FLOAT OVERFLOW"
