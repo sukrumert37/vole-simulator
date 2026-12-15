@@ -1,6 +1,8 @@
 # BIL101 Vole Makinesi Simülatörü - Rol B (CPU Çekirdeği) - Sude Nur Çakır
 
 from float8 import add_float8
+import vole
+import float8
 
 
 def clamp_byte(value):
@@ -44,6 +46,7 @@ class VoleCPU:
             return
 
         # GETİR (FETCH): PC ve PC+1 adreslerinden 2 baytlık (16 bit) komutu okur
+        current_pc = clamp_byte(self.program_counter)
         high_byte = clamp_byte(memory.read_memory(self.program_counter))
         low_byte = clamp_byte(memory.read_memory(clamp_byte(self.program_counter + 1)))
         instruction = (high_byte << 8) | low_byte
@@ -96,7 +99,8 @@ class VoleCPU:
             if self.registers[reg_1] == self.registers[0]:
                 self.program_counter = clamp_byte(lower_eight_bits)
         elif opcode == 0xC:
-            # C000: işlemciyi durdurur
+            # C000: işlemciyi durdurur ve PC değerini C000'ın adresine sabitler
+            self.program_counter = current_pc
             self.halted = True
             self.halt_reason = "HALT"
         elif opcode in (0x1,0x2,0x3,0xD,0xE,0xF):
