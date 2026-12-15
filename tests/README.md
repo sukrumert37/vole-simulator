@@ -1,0 +1,4 @@
+- Bu klasörde test programları bulunacak.
+- Bütün testlerin elle hesaplanmış beklenen çıktısı bulunacak.
+- Her ekip üyesi ikişer test yazacak.
+- Testler test çalıştırıcı ile otomatik çalıştırılacak.

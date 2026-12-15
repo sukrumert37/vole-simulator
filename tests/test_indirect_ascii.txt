@@ -1,0 +1,9 @@
+; Test 2: Indirect memory access (D, E) and ASCII / negative output (F)
+00: 2090   ; R0 <- 90 
+02: 2141   ; R1 <- 41 (ASCII 'A')
+04: E100   ; [R0] -> [90] <- R1 
+06: D200   ; R2 <- [R0] -> [90] 
+08: F202   ; print R2 as ASCII -> A
+0A: 23FF   ; R3 <- FF (signed -1)
+0C: F301   ; print R3 as signed decimal -> -1
+0E: C000   ; halt
