@@ -1,0 +1,8 @@
+; Role B Test 2: Jump and loop counter up to 03
+00: 2003 ; R0 <- 03 (target value)
+02: 2100 ; R1 <- 00 (counter)
+04: 2201 ; R2 <- 01 (step increment)
+06: 5112 ; R1 <- R1 + R2 (increment counter)
+08: B10C ; if R1 == R0 jump to 0C (halt)
+0A: B006 ; else (R0 == R0 always true) jump back to 06 
+0C: C000 ; halt
