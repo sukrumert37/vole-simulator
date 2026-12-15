@@ -142,6 +142,20 @@ class VoleCPU:
                 return f"JMP_IF_EQ R{reg_1:X}==R0 -> 0x{lower_eight_bits:02X}"
             elif opcode == 0xC and instruction == 0xC000:
                 return "HALT"
+            elif opcode == 0x1:
+                return f"LOAD R{reg_1:X} <- [0x{lower_eight_bits:02X}]"
+            elif opcode == 0x2:
+                return f"LOAD R{reg_1:X} <- 0x{lower_eight_bits:02X}"
+            elif opcode == 0x3:
+                return f"STORE [0x{lower_eight_bits:02X}] <- R{reg_1:X}"
+            elif opcode == 0x6:
+                return f"ADD_FLOAT R{reg_1:X} = R{reg_2:X} + R{reg_3:X}"
+            elif opcode == 0xD:
+                return f"IO_D R{reg_1:X}, R{reg_2:X}, R{reg_3:X}"
+            elif opcode == 0xE:
+                return f"IO_E R{reg_1:X}, R{reg_2:X}, R{reg_3:X}"
+            elif opcode == 0xF:
+                return f"IO_F R{reg_1:X}, R{reg_2:X}, R{reg_3:X}"
             else:
                 return f"UNKNOWN (0x{instruction:04X})"
             
