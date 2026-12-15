@@ -55,6 +55,11 @@ def byte_to_float(byte):
     return yeni_deger    
 
 def add_float8(byte_s, byte_t) :
+    # Opcode 6, iki tane kayan nokta baytını topluyor.
+    # 0 ile 255 bayt arası iki bayt alıyor. 0 ve 255 dahil.
+    # Sonuç olarak baytı döndürüyor. Taşmada None, alt taşmada 0 döndürüyor.
+    # Baytları çözüyor, üsleri hizalıyor, işarete göre toplama ya da çıkarma yapıyor ve sonucu byte_coder ile bayta çeviriyor.
+    # Bu fonksiyon float kullanmıyor.
     yeni_s_isaretbiti, yeni_s_üs, yeni_s_mantis = byte_decoder(byte_s) 
     yeni_t_isaretbiti, yeni_t_üs, yeni_t_mantis = byte_decoder(byte_t)
     hizalanmis_s_mantis = yeni_s_mantis

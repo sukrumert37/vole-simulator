@@ -14,9 +14,12 @@ for dosya_adi in os.listdir("tests") :
         dosya_yolu = os.path.join("tests", dosya_adi)
         sonuc = subprocess.run( [sys.executable, "vole.py", dosya_yolu] , capture_output=True, text=True)
         beklenen_yol = os.path.join("tests", yeni_dosya_adi)
-        with open(beklenen_yol, encoding="utf-8") as f:
-            beklenen_cikti = f.read()
-        if sonuc.stdout.strip() == beklenen_cikti.strip() :
-            print(f"Sonuc {dosya_adi} testi gecti")
+        if not os.path.exists(beklenen_yol):
+            print(f"{yeni_dosya_adi} dosyasi eksik")
         else:
-            print(f"Sonuc {dosya_adi} testi gecemedi")                    
+            with open(beklenen_yol, encoding="utf-8") as f:    
+                beklenen_cikti = f.read()
+            if sonuc.stdout.strip() == beklenen_cikti.strip() :
+                print(f"Sonuc {dosya_adi} testi gecti")
+            else:
+                print(f"Sonuc {dosya_adi} testi gecemedi")                    
