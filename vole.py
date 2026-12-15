@@ -3,6 +3,7 @@ from float8 import byte_to_float
 import sys
 import memory
 import cpu
+import float8
 
 #Bu fonksiyon kullanıcının terminale yazdığı komutları tek tek okuyup dosya adını, trace açık mı bilgisini ve başlangıç adresini çkartır.
 #Args listesinin içi: ["program.txt", "--start", "20", "--trace"] şeklinde olur ama sırası böyle olmak zorunda değil. yani hepsinin bir indeksi var.

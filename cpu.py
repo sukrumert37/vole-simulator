@@ -1,5 +1,7 @@
 # BIL101 Vole Makinesi Simülatörü - Rol B (CPU Çekirdeği) - Sude Nur Çakır
 
+from float8 import add_float8
+
 
 def clamp_byte(value):
     # 8 bitlik değeri 0..255 bayt aralığında tutar
@@ -29,8 +31,9 @@ class VoleCPU:
         self.step_limit = step_limit  # Maksimum adım sınırı (sonsuz döngü koruması)
         self.trace_lines = []  # Her adımın izleme satırlarını tutar
 
-    def step(self, memory):
+    def step(self, memory,output_lines=None):
         # İşlemci zaten durduysa işlem yapmaz
+        if output_lines is None:output_lines= []
         if self.halted:
             return
 
@@ -65,7 +68,14 @@ class VoleCPU:
             val_s = byte_to_signed(self.registers[reg_2])
             val_t = byte_to_signed(self.registers[reg_3])
             self.registers[reg_1] = signed_to_byte(val_s + val_t)
-        
+        elif opcode == 0x6:
+            #6RST: reg_2 ve reg_3 yazmaçlarında float8 değerleri toplayıp reg_1'e yazar
+            res = add_float8 (self.registers[reg_2], self,registers[reg_3])
+            if res is None:
+                self.halted =True 
+                self.halt_reason =  "FLOAT OVERFLOW"
+            else:
+                self.registers[reg_1] = clamp_byte(res )
         elif opcode == 0x7:
             # 7RST: reg_2 ve reg_3 yazmaçlarına bitsel OR uygular ve sonucu reg_1 yazmacına yazar
             self.registers[reg_1] = clamp_byte(self.registers[reg_2] | self.registers[reg_3])
@@ -89,6 +99,9 @@ class VoleCPU:
             # C000: işlemciyi durdurur
             self.halted = True
             self.halt_reason = "HALT"
+        elif opcode in (0x1,0x2,0x3,0xD,0xE,0xF):
+            from vole import execute_memory_io
+            execute_memory_io(opcode,reg_1,reg_2,reg_3,self.registers,output_lines) 
         else:
             # Tanımsız komut kodunda işlemciyi durdurur
             self.halted = True
