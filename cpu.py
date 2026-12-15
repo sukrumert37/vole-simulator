@@ -112,6 +112,7 @@ class VoleCPU:
             self.halt_reason = f"INVALID OPCODE: {opcode:X}"
 
         self.step_count += 1
+        self.trace_lines.append(f"{self.step_count:>4}  {current_pc :02X} {instruction :04X}  {self.disassemble(instruction)}")
         if self.step_count >= self.step_limit:
             # Maksimum adım sınırına ulaşıldığında işlemciyi durdurur
             self.halted = True
