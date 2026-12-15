@@ -1,7 +1,7 @@
 #import başka bir Python dosyasının içindeki fonksiyonları şu an yazdığın dosyaya dahil etmek için kullanılır.
+from float8 import byte_to_float
 import sys
 import memory
-import float8
 import cpu
 
 #Bu fonksiyon kullanıcının terminale yazdığı komutları tek tek okuyup dosya adını, trace açık mı bilgisini ve başlangıç adresini çkartır.
@@ -123,7 +123,7 @@ def main():
     output_lines = []
 
     while not machine.halted:
-        machine.step(memory)
+        machine.step(memory, output_lines)
 
    #OUTPUT ekrana yazma.
     print("OUTPUT:")
