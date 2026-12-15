@@ -77,6 +77,7 @@ class VoleCPU:
             if res is None:
                 self.halted =True 
                 self.halt_reason =  "FLOAT OVERFLOW"
+                self.program_counter = current_pc
             else:
                 self.registers[reg_1] = clamp_byte(res )
         elif opcode == 0x7:

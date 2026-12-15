@@ -14,6 +14,7 @@
 - CPU, add_float8'den gelen sonucu "is None" ile kontrol ediyor.
 - CPU None'ı görünce halt_reason'a "FLOAT OVERFLOW" yazıyor ve çalışmayı durduruyor.
 - Mesajı ve son durumu vole.py dosyası yazdırıyor.
+- Taşmada sonuç register'a yazılmaz; hedef register önceki değerini korur.
 
 ## X=3 çıktısı: byte_to_float (C ↔ A)
 - byte_to_float fonksiyonu float8.py dosyasının içinde bulunuyor.
@@ -28,7 +29,6 @@
 ## Videoda olmayan durumlar (varsayımlar)
 - X=3: Python'un varsayılan biçimi kullanılıyor (2.0). Gerekirse tek satırla değişir.
 - FLOAT OVERFLOW: HALT satırıyla aynı kalıp. FLOAT OVERFLOW at PC=XY after N steps.
-- Önce sınıftaki arkadaşlara sorulacak. İstenilen cevap gelmezse öğretmene sorulacak.
 
 ## Testler
 - Her üye kendi konusundan 2 test programı yazıyor (toplam en az 6). Beklenen çıktılar elle hesaplanıyor.

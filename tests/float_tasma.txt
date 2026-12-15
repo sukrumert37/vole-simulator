@@ -1,0 +1,7 @@
+; Iki buyuk sayinin toplaminin tasmasini (FLOAT OVERFLOW) deniyor.
+00: 217A   ; R1 <- 7A
+02: 227C   ; R2 <- 7C
+04: 6312   ; R3 <- R1 + R2 (float)
+06: F303   ; R3'u float olarak yazdir
+08: F300   ; R3'u hex olarak yazdir
+0A: C000   ; dur
