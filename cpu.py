@@ -117,30 +117,30 @@ class VoleCPU:
             self.halted = True
             self.halt_reason = "STEP LIMIT REACHED"
 
-def disassemble(self, instruction):
-        # 16 bitlik komutu opcode ve operandlarına ayırıp okunabilir metne çevirir
-        opcode = (instruction >> 12) & 0xF
-        reg_1 = (instruction >> 8) & 0xF
-        reg_2 = (instruction >> 4) & 0xF
-        reg_3 = instruction & 0xF
-        lower_eight_bits = instruction & 0xFF
+    def disassemble(self, instruction):
+            # 16 bitlik komutu opcode ve operandlarına ayırıp okunabilir metne çevirir
+            opcode = (instruction >> 12) & 0xF
+            reg_1 = (instruction >> 8) & 0xF
+            reg_2 = (instruction >> 4) & 0xF
+            reg_3 = instruction & 0xF
+            lower_eight_bits = instruction & 0xFF
 
-        if opcode == 0x4:
-            return f"MOVE R{reg_2:X} -> R{reg_3:X}"
-        elif opcode == 0x5:
-            return f"ADD_TWOS R{reg_1:X} = R{reg_2:X} + R{reg_3:X}"
-        elif opcode == 0x7:
-            return f"ADD_FLOAT R{reg_1:X} = R{reg_2:X} + R{reg_3:X}"
-        elif opcode == 0x8:
-            return f"AND R{reg_1:X} = R{reg_2:X} & R{reg_3:X}"
-        elif opcode == 0x9:
-            return f"OR R{reg_1:X} = R{reg_2:X} | R{reg_3:X}"
-        elif opcode == 0xA:
-            return f"XOR R{reg_1:X} = R{reg_2:X} ^ R{reg_3:X}"
-        elif opcode == 0xB:
-            return f"JMP_IF_EQ R{reg_1:X}==R0 -> 0x{lower_eight_bits:02X}"
-        elif opcode == 0xC and instruction == 0xC000:
-            return "HALT"
-        else:
-            return f"UNKNOWN (0x{instruction:04X})"
+            if opcode == 0x4:
+                return f"MOVE R{reg_2:X} -> R{reg_3:X}"
+            elif opcode == 0x5:
+                return f"ADD_TWOS R{reg_1:X} = R{reg_2:X} + R{reg_3:X}"
+            elif opcode == 0x7:
+                return f"OR R{reg_1:X} = R{reg_2:X}  | R{reg_3:X}"
+            elif opcode == 0x8:
+                return f"AND R{reg_1:X} = R{reg_2:X} & R{reg_3:X}"
+            elif opcode == 0xA:
+                return f"ROTATE R{reg_1:X} by {reg_3:X}"
+            elif opcode == 0x9:
+                return f"XOR R{reg_1:X} = R{reg_2:X} ^ R{reg_3:X}"
+            elif opcode == 0xB:
+                return f"JMP_IF_EQ R{reg_1:X}==R0 -> 0x{lower_eight_bits:02X}"
+            elif opcode == 0xC and instruction == 0xC000:
+                return "HALT"
+            else:
+                return f"UNKNOWN (0x{instruction:04X})"
             
