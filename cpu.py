@@ -1,6 +1,8 @@
 # BIL101 Vole Makinesi Simülatörü - Rol B (CPU Çekirdeği) - Sude Nur Çakır
 
 from float8 import add_float8
+import vole
+import float8
 
 
 def clamp_byte(value):
@@ -44,6 +46,7 @@ class VoleCPU:
             return
 
         # GETİR (FETCH): PC ve PC+1 adreslerinden 2 baytlık (16 bit) komutu okur
+        current_pc = clamp_byte(self.program_counter)
         high_byte = clamp_byte(memory.read_memory(self.program_counter))
         low_byte = clamp_byte(memory.read_memory(clamp_byte(self.program_counter + 1)))
         instruction = (high_byte << 8) | low_byte
@@ -70,7 +73,7 @@ class VoleCPU:
             self.registers[reg_1] = signed_to_byte(val_s + val_t)
         elif opcode == 0x6:
             #6RST: reg_2 ve reg_3 yazmaçlarında float8 değerleri toplayıp reg_1'e yazar
-            res = add_float8 (self.registers[reg_2], self,registers[reg_3])
+            res = add_float8 (self.registers[reg_2], self.registers[reg_3])
             if res is None:
                 self.halted =True 
                 self.halt_reason =  "FLOAT OVERFLOW"
@@ -96,7 +99,8 @@ class VoleCPU:
             if self.registers[reg_1] == self.registers[0]:
                 self.program_counter = clamp_byte(lower_eight_bits)
         elif opcode == 0xC:
-            # C000: işlemciyi durdurur
+            # C000: işlemciyi durdurur ve PC değerini C000'ın adresine sabitler
+            self.program_counter = current_pc
             self.halted = True
             self.halt_reason = "HALT"
         elif opcode in (0x1,0x2,0x3,0xD,0xE,0xF):
@@ -108,35 +112,36 @@ class VoleCPU:
             self.halt_reason = f"INVALID OPCODE: {opcode:X}"
 
         self.step_count += 1
+        self.trace_lines.append(f"{self.step_count:>4}  {current_pc :02X} {instruction :04X}  {self.disassemble(instruction)}")
         if self.step_count >= self.step_limit:
             # Maksimum adım sınırına ulaşıldığında işlemciyi durdurur
             self.halted = True
-            self.halt_reason = "STEP LIMIT"
+            self.halt_reason = "STEP LIMIT REACHED"
 
-def disassemble(self, instruction):
-        # 16 bitlik komutu opcode ve operandlarına ayırıp okunabilir metne çevirir
-        opcode = (instruction >> 12) & 0xF
-        reg_1 = (instruction >> 8) & 0xF
-        reg_2 = (instruction >> 4) & 0xF
-        reg_3 = instruction & 0xF
-        lower_eight_bits = instruction & 0xFF
+    def disassemble(self, instruction):
+            # 16 bitlik komutu opcode ve operandlarına ayırıp okunabilir metne çevirir
+            opcode = (instruction >> 12) & 0xF
+            reg_1 = (instruction >> 8) & 0xF
+            reg_2 = (instruction >> 4) & 0xF
+            reg_3 = instruction & 0xF
+            lower_eight_bits = instruction & 0xFF
 
-        if opcode == 0x4:
-            return f"MOVE R{reg_2:X} -> R{reg_3:X}"
-        elif opcode == 0x5:
-            return f"ADD_TWOS R{reg_1:X} = R{reg_2:X} + R{reg_3:X}"
-        elif opcode == 0x7:
-            return f"ADD_FLOAT R{reg_1:X} = R{reg_2:X} + R{reg_3:X}"
-        elif opcode == 0x8:
-            return f"AND R{reg_1:X} = R{reg_2:X} & R{reg_3:X}"
-        elif opcode == 0x9:
-            return f"OR R{reg_1:X} = R{reg_2:X} | R{reg_3:X}"
-        elif opcode == 0xA:
-            return f"XOR R{reg_1:X} = R{reg_2:X} ^ R{reg_3:X}"
-        elif opcode == 0xB:
-            return f"JMP_IF_EQ R{reg_1:X}==R0 -> 0x{lower_eight_bits:02X}"
-        elif opcode == 0xC and instruction == 0xC000:
-            return "HALT"
-        else:
-            return f"UNKNOWN (0x{instruction:04X})"
+            if opcode == 0x4:
+                return f"MOVE R{reg_2:X} -> R{reg_3:X}"
+            elif opcode == 0x5:
+                return f"ADD_TWOS R{reg_1:X} = R{reg_2:X} + R{reg_3:X}"
+            elif opcode == 0x7:
+                return f"OR R{reg_1:X} = R{reg_2:X}  | R{reg_3:X}"
+            elif opcode == 0x8:
+                return f"AND R{reg_1:X} = R{reg_2:X} & R{reg_3:X}"
+            elif opcode == 0xA:
+                return f"ROTATE R{reg_1:X} by {reg_3:X}"
+            elif opcode == 0x9:
+                return f"XOR R{reg_1:X} = R{reg_2:X} ^ R{reg_3:X}"
+            elif opcode == 0xB:
+                return f"JMP_IF_EQ R{reg_1:X}==R0 -> 0x{lower_eight_bits:02X}"
+            elif opcode == 0xC and instruction == 0xC000:
+                return "HALT"
+            else:
+                return f"UNKNOWN (0x{instruction:04X})"
             
